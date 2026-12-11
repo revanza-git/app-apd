@@ -3,6 +3,16 @@ import React from "react";
 import { Col, CardBody, Row, Button } from "reactstrap";
 import { useHistory, Link } from "react-router-dom";
 
+// Plan icons, keyed by file name (e.g. "Icon-Plan-Individu.svg").
+const planIcons = Object.fromEntries(
+  Object.entries(
+    import.meta.glob("../../../assets/images/simedis/Icon-Plan-*.svg", {
+      eager: true,
+      import: "default",
+    })
+  ).map(([path, url]) => [path.split("/").pop(), url])
+);
+
 const PricingBox = ({ pricings }) => {
   const history = useHistory();
   const handleClick = (redirect) => {
@@ -18,7 +28,7 @@ const PricingBox = ({ pricings }) => {
             <CardBody className="plan-card p-4">
               <Row>
                 <img
-                  src={require(`../../../assets/images/simedis/${pricing.img}`)}
+                  src={planIcons[pricing.img]}
                 ></img>
                 <h5 className="mt-3">{pricing.title}</h5>
               </Row>

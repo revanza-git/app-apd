@@ -3,7 +3,7 @@ import PolicyView from "../Forms/PolicyDetailView";
 import CustomerView from "../Forms/CustomerDetailView";
 import Sidebar from "../../Components/Sidebar";
 import Navuser from "../../Components/Navbar";
-import Footer from "../../Components/Footer/footer.js";
+import Footer from "../../Components/Footer/footer";
 import Loader from "../../Components/Loader";
 import { Tab, Row, Col, Container, Image } from "react-bootstrap";
 import axios from "axios";

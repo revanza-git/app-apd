@@ -1,16 +1,16 @@
-#stage1 - Build app
-FROM node:14-alpine3.12 as build
+#stage1 - Build app (Vite requires Node.js 20.19+ or 22.12+)
+FROM node:22-alpine AS build
 RUN apk add --no-cache bash
 WORKDIR /data/app-simedis
-ENV PATH /node_modules/.bin:$PATH
+ENV PATH=/node_modules/.bin:$PATH
 COPY ./package.json /data/app-simedis
 RUN yarn config set "strict-ssl" false
 COPY ./ /data/app-simedis
-RUN yarn
+RUN yarn install --frozen-lockfile
 RUN yarn build
 
 #stage2 - build server,final image and copy react build.
-FROM nginx:1.9-alpine
+FROM nginx:stable-alpine
 COPY --from=build /data/app-simedis/build /usr/share/nginx/html
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx/nginx.conf /etc/nginx/conf.d/nginx.conf
